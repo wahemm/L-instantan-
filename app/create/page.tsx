@@ -54,6 +54,9 @@ const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "ecosse-highland", name: "Écosse", category: "Voyage", src: "/covers/ecosse-highland.png" },
   { id: "turquie-cappadoce", name: "Turquie", category: "Voyage", src: "/covers/turquie-cappadoce.png" },
   { id: "cuba-havane", name: "Cuba", category: "Voyage", src: "/covers/cuba-havane.png" },
+  { id: "canada-orignal", name: "Canada", category: "Voyage", src: "/covers/canada-orignal.png" },
+  { id: "australie-kangourou", name: "Australie", category: "Voyage", src: "/covers/australie-kangourou.png" },
+  { id: "irlande-pub", name: "Irlande", category: "Voyage", src: "/covers/irlande-pub.png" },
   { id: "argentine-1", name: "Argentine",  category: "Voyage", src: "/covers/argentine.png" },
 ];
 type LayoutId = "cover"|"full"|"two-h"|"two-v"|"three-top"|"three-left"|"grid4"|"photo-text"|"text-only";

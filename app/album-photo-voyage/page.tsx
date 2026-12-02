@@ -44,6 +44,9 @@ const DESTINATIONS = [
   { name: "Écosse", src: "/covers/ecosse-highland.png" },
   { name: "Turquie", src: "/covers/turquie-cappadoce.png" },
   { name: "Cuba", src: "/covers/cuba-havane.png" },
+  { name: "Canada", src: "/covers/canada-orignal.png" },
+  { name: "Australie", src: "/covers/australie-kangourou.png" },
+  { name: "Irlande", src: "/covers/irlande-pub.png" },
 ];
 
 const FAQ_ITEMS = [
@@ -93,7 +96,7 @@ export default function AlbumPhotoVoyagePage() {
       <section className="bg-[#faf8f4] py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">28 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
+          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">31 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {DESTINATIONS.map(d => (
               <div key={d.src} className="overflow-hidden rounded-2xl shadow-md bg-white">

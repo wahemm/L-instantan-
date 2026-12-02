@@ -40,6 +40,9 @@ const ILLUSTRATED_COVERS: IllustratedCover[] = [
   { id: "ecosse-highland", name: "Écosse", src: "/covers/ecosse-highland.png" },
   { id: "turquie-cappadoce", name: "Turquie", src: "/covers/turquie-cappadoce.png" },
   { id: "cuba-havane", name: "Cuba", src: "/covers/cuba-havane.png" },
+  { id: "canada-orignal", name: "Canada", src: "/covers/canada-orignal.png" },
+  { id: "australie-kangourou", name: "Australie", src: "/covers/australie-kangourou.png" },
+  { id: "irlande-pub", name: "Irlande", src: "/covers/irlande-pub.png" },
   { id: "brazil",    name: "Brésil",    src: "/covers/bresil.png" },
   { id: "argentine-1", name: "Argentine",  src: "/covers/argentine.png" },
 ];
