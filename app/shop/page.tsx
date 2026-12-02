@@ -19,7 +19,7 @@ const ILLUSTRATED_COVERS: IllustratedCover[] = [
   { id: "angleterre",  name: "Angleterre",  src: "/covers/angleterre.png" },
   { id: "japon-fuji",  name: "Japon",       src: "/covers/japon-fuji.png" },
   { id: "portugal",    name: "Portugal",    src: "/covers/portugal.png" },
-  { id: "namibie-oryx", name: "Namibie",    src: "/covers/namibie-oryx.png" },
+  { id: "namibie-sable", name: "Namibie",    src: "/covers/namibie-sable.png" },
   { id: "italie-vespa", name: "Italie",     src: "/covers/italie-vespa.png" },
   { id: "thailande",   name: "Thaïlande",   src: "/covers/thailande.png" },
   { id: "vietnam",     name: "Vietnam",     src: "/covers/vietnam.png" },
