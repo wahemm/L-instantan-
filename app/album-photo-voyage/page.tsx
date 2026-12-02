@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Album photo voyage personnalisé",
-  description: "Crée ton album photo voyage sur-mesure. Couvertures Italie, Japon, Mexique, Grèce, Maroc… Imprimé en France, livré en 7-12 jours. 44 €, livraison offerte.",
+  description: "Crée ton album photo voyage sur-mesure. Couvertures Italie, Japon, Mexique, Grèce, Vietnam… Imprimé en France, livré en 7-12 jours. 44 €, livraison offerte.",
   alternates: { canonical: "/album-photo-voyage" },
   openGraph: {
     title: "Album photo voyage personnalisé",
@@ -28,6 +28,7 @@ const DESTINATIONS = [
   { name: "Thaïlande", src: "/covers/thailande.png" },
   { name: "Vietnam", src: "/covers/vietnam.png" },
   { name: "Grèce", src: "/covers/grece.png" },
+  { name: "Mexique", src: "/covers/mexique-cactus.png" },
 ];
 
 const FAQ_ITEMS = [
@@ -77,7 +78,7 @@ export default function AlbumPhotoVoyagePage() {
       <section className="bg-[#faf8f4] py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">Plus de 30 illustrations exclusives. Italie, Japon, Mexique, Bali, Grèce, Marrakech… et bien d&apos;autres.</p>
+          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">13 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {DESTINATIONS.map(d => (
               <div key={d.name} className="overflow-hidden rounded-2xl shadow-md bg-white">

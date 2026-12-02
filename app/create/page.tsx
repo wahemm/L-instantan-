@@ -38,6 +38,7 @@ const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "thailande",   name: "Thaïlande",   category: "Voyage", src: "/covers/thailande.png" },
   { id: "vietnam",     name: "Vietnam",     category: "Voyage", src: "/covers/vietnam.png" },
   { id: "grece",       name: "Grèce",       category: "Voyage", src: "/covers/grece.png" },
+  { id: "mexique-cactus",     name: "Mexique",     category: "Voyage", src: "/covers/mexique-cactus.png" },
   { id: "argentine-1", name: "Argentine",  category: "Voyage", src: "/covers/argentine.png" },
 ];
 type LayoutId = "cover"|"full"|"two-h"|"two-v"|"three-top"|"three-left"|"grid4"|"photo-text"|"text-only";

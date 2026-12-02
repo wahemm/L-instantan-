@@ -16,6 +16,7 @@ export const ALL_COVERS: Cover[] = [
   { id: "thailande",   name: "Thaïlande",   src: "/covers/thailande.png" },
   { id: "vietnam",     name: "Vietnam",     src: "/covers/vietnam.png" },
   { id: "grece",       name: "Grèce",       src: "/covers/grece.png" },
+  { id: "mexique-cactus",     name: "Mexique",     src: "/covers/mexique-cactus.png" },
   { id: "brazil",      name: "Brésil",      src: "/covers/bresil.png" },
   { id: "argentine-1", name: "Argentine",   src: "/covers/argentine.png" },
 ];
