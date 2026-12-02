@@ -24,7 +24,7 @@ const DESTINATIONS = [
   { name: "Brésil", src: "/covers/bresil.png" },
   { name: "Argentine", src: "/covers/argentine.png" },
   { name: "Monténégro", src: "/covers/Montenegro.png" },
-  { name: "Namibie", src: "/covers/Namibie.png" },
+  { name: "Namibie", src: "/covers/namibie-oryx.png" },
 ];
 
 const FAQ_ITEMS = [

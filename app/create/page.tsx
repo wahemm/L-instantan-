@@ -27,15 +27,13 @@ interface CoverTemplate {
 const COVER_CATEGORIES = ["Tous", "Collection", "Voyage", "Couple", "Amis", "Famille", "Mariage", "Bébé"];
 
 const COVER_TEMPLATES: CoverTemplate[] = [
-  { id: "namibie",    name: "Namibie · Dune",       category: "Collection", src: "/covers/Namibie.png",  premium: true, fixedPageCount: 32, printPdfUrl: "/covers/Namibie-24p.pdf" },
-  { id: "namibie-2",  name: "Namibie · Terracotta", category: "Collection", src: "/covers/Namibie2.png", premium: true, fixedPageCount: 32, printPdfUrl: "/covers/Namibie2-24p.pdf" },
-  { id: "namibie-3",  name: "Namibie · Acacia",     category: "Collection", src: "/covers/Namibie3.png", premium: true, fixedPageCount: 32, printPdfUrl: "/covers/Namibie3-24p.pdf" },
   { id: "espagne",   name: "Espagne",   category: "Voyage", src: "/covers/espagne-v2.png" },
   { id: "brazil",    name: "Brésil",    category: "Voyage", src: "/covers/bresil.png" },
   { id: "montenegro",  name: "Monténégro",  category: "Voyage", src: "/covers/Montenegro.png" },
   { id: "angleterre",  name: "Angleterre",  category: "Voyage", src: "/covers/angleterre.png" },
   { id: "japon-fuji",  name: "Japon · Fuji", category: "Voyage", src: "/covers/japon-fuji.png" },
   { id: "portugal",    name: "Portugal",    category: "Voyage", src: "/covers/portugal.png" },
+  { id: "namibie-oryx", name: "Namibie",    category: "Voyage", src: "/covers/namibie-oryx.png" },
   { id: "italie-vespa", name: "Italie",     category: "Voyage", src: "/covers/italie-vespa.png" },
   { id: "argentine-1", name: "Argentine",  category: "Voyage", src: "/covers/argentine.png" },
 ];
@@ -1352,7 +1350,7 @@ export default function CreatePage() {
 
           {/* Categories */}
           <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-            {COVER_CATEGORIES.map(cat => (
+            {COVER_CATEGORIES.filter(cat => cat === "Tous" || COVER_TEMPLATES.some(t => t.category === cat)).map(cat => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
