@@ -41,6 +41,16 @@ const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "mexique-vert",     name: "Mexique",     category: "Voyage", src: "/covers/mexique-vert.png" },
   { id: "egypte",      name: "Égypte",      category: "Voyage", src: "/covers/egypte.png" },
   { id: "pays-bas",    name: "Pays-Bas",    category: "Voyage", src: "/covers/pays-bas.png" },
+  { id: "maroc-riad", name: "Maroc", category: "Voyage", src: "/covers/maroc-riad.png" },
+  { id: "islande-macareux", name: "Islande", category: "Voyage", src: "/covers/islande-macareux.png" },
+  { id: "croatie-dubrovnik", name: "Croatie", category: "Voyage", src: "/covers/croatie-dubrovnik.png" },
+  { id: "perou-lama", name: "Pérou", category: "Voyage", src: "/covers/perou-lama.png" },
+  { id: "inde-taj-mahal", name: "Inde", category: "Voyage", src: "/covers/inde-taj-mahal.png" },
+  { id: "bali-temple", name: "Bali", category: "Voyage", src: "/covers/bali-temple.png" },
+  { id: "new-york", name: "New York", category: "Voyage", src: "/covers/new-york.png" },
+  { id: "ecosse-highland", name: "Écosse", category: "Voyage", src: "/covers/ecosse-highland.png" },
+  { id: "turquie-cappadoce", name: "Turquie", category: "Voyage", src: "/covers/turquie-cappadoce.png" },
+  { id: "cuba-havane", name: "Cuba", category: "Voyage", src: "/covers/cuba-havane.png" },
   { id: "argentine-1", name: "Argentine",  category: "Voyage", src: "/covers/argentine.png" },
 ];
 type LayoutId = "cover"|"full"|"two-h"|"two-v"|"three-top"|"three-left"|"grid4"|"photo-text"|"text-only";
