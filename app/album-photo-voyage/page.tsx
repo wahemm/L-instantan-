@@ -32,18 +32,28 @@ const DESTINATIONS = [
   { name: "Égypte", src: "/covers/egypte.png" },
   { name: "Pays-Bas", src: "/covers/pays-bas.png" },
   { name: "Maroc", src: "/covers/maroc-riad.png" },
-  { name: "Islande", src: "/covers/islande-macareux.png" },
-  { name: "Croatie", src: "/covers/croatie-dubrovnik.png" },
-  { name: "Pérou", src: "/covers/perou-lama.png" },
-  { name: "Inde", src: "/covers/inde-taj-mahal.png" },
-  { name: "Bali", src: "/covers/bali-temple.png" },
-  { name: "New York", src: "/covers/new-york.png" },
-  { name: "Écosse", src: "/covers/ecosse-highland.png" },
-  { name: "Turquie", src: "/covers/turquie-cappadoce.png" },
-  { name: "Cuba", src: "/covers/cuba-havane.png" },
+  { name: "Islande", src: "/covers/islande-v2.png" },
+  { name: "Croatie", src: "/covers/croatie-v2.png" },
+  { name: "Pérou", src: "/covers/perou-v2.png" },
+  { name: "Inde", src: "/covers/inde-v2.png" },
+  { name: "Bali", src: "/covers/bali-v2.png" },
+  { name: "New York", src: "/covers/new-york-v2.png" },
+  { name: "Écosse", src: "/covers/ecosse-v2.png" },
+  { name: "Turquie", src: "/covers/turquie-v2.png" },
+  { name: "Cuba", src: "/covers/cuba-v2.png" },
   { name: "Canada", src: "/covers/canada-orignal.png" },
   { name: "Australie", src: "/covers/australie-kangourou.png" },
   { name: "Irlande", src: "/covers/irlande-pub.png" },
+  { name: "Norvège", src: "/covers/norvege.png" },
+  { name: "Suisse", src: "/covers/suisse.png" },
+  { name: "Chine", src: "/covers/chine.png" },
+  { name: "Corée du Sud", src: "/covers/coree.png" },
+  { name: "Kenya", src: "/covers/kenya.png" },
+  { name: "Sénégal", src: "/covers/senegal.png" },
+  { name: "Costa Rica", src: "/covers/costa-rica.png" },
+  { name: "Sri Lanka", src: "/covers/sri-lanka.png" },
+  { name: "Tahiti", src: "/covers/tahiti.png" },
+  { name: "Madagascar", src: "/covers/madagascar.png" },
 ];
 
 const FAQ_ITEMS = [
@@ -93,7 +103,7 @@ export default function AlbumPhotoVoyagePage() {
       <section className="bg-[#faf8f4] py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">28 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
+          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">38 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {DESTINATIONS.map(d => (
               <div key={d.src} className="overflow-hidden rounded-2xl shadow-md bg-white">
