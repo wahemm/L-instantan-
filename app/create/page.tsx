@@ -35,6 +35,7 @@ const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "portugal",    name: "Portugal",    category: "Voyage", src: "/covers/portugal.png" },
   { id: "namibie-oryx", name: "Namibie",    category: "Voyage", src: "/covers/namibie-oryx.png" },
   { id: "italie-vespa", name: "Italie",     category: "Voyage", src: "/covers/italie-vespa.png" },
+  { id: "thailande",   name: "Thaïlande",   category: "Voyage", src: "/covers/thailande.png" },
   { id: "argentine-1", name: "Argentine",  category: "Voyage", src: "/covers/argentine.png" },
 ];
 type LayoutId = "cover"|"full"|"two-h"|"two-v"|"three-top"|"three-left"|"grid4"|"photo-text"|"text-only";
