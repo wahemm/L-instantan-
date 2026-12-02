@@ -25,6 +25,9 @@ const DESTINATIONS = [
   { name: "Argentine", src: "/covers/argentine.png" },
   { name: "Monténégro", src: "/covers/Montenegro.png" },
   { name: "Namibie", src: "/covers/namibie-sable.png" },
+  { name: "Namibie", src: "/covers/namibie-corail.png" },
+  { name: "Namibie", src: "/covers/namibie-brique.png" },
+  { name: "Namibie", src: "/covers/namibie-bordeaux.png" },
   { name: "Thaïlande", src: "/covers/thailande.png" },
   { name: "Vietnam", src: "/covers/vietnam.png" },
   { name: "Grèce", src: "/covers/grece.png" },
@@ -90,10 +93,10 @@ export default function AlbumPhotoVoyagePage() {
       <section className="bg-[#faf8f4] py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">25 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
+          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">28 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {DESTINATIONS.map(d => (
-              <div key={d.name} className="overflow-hidden rounded-2xl shadow-md bg-white">
+              <div key={d.src} className="overflow-hidden rounded-2xl shadow-md bg-white">
                 <Image src={d.src} alt={`Album photo ${d.name}`} width={400} height={280} className="w-full h-auto" />
                 <p className="text-center py-2 text-xs font-semibold text-slate-700">{d.name}</p>
               </div>
