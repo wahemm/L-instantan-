@@ -23,6 +23,7 @@ const ILLUSTRATED_COVERS: IllustratedCover[] = [
   { id: "italie-vespa", name: "Italie",     src: "/covers/italie-vespa.png" },
   { id: "thailande",   name: "Thaïlande",   src: "/covers/thailande.png" },
   { id: "vietnam",     name: "Vietnam",     src: "/covers/vietnam.png" },
+  { id: "grece",       name: "Grèce",       src: "/covers/grece.png" },
   { id: "brazil",    name: "Brésil",    src: "/covers/bresil.png" },
   { id: "argentine-1", name: "Argentine",  src: "/covers/argentine.png" },
 ];
