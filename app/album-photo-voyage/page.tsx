@@ -135,7 +135,7 @@ export default function AlbumPhotoVoyagePage() {
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
           <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">68 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {DESTINATIONS.map(d => (
+            {DESTINATIONS.slice(0, 16).map(d => (
               <div key={d.src} className="overflow-hidden rounded-2xl shadow-md bg-white">
                 <Image src={d.src} alt={`Album photo ${d.name}`} width={400} height={280} className="w-full h-auto" />
                 <p className="text-center py-2 text-xs font-semibold text-slate-700">{d.name}</p>
@@ -143,7 +143,7 @@ export default function AlbumPhotoVoyagePage() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/shop" className="text-sm text-slate-600 underline hover:text-slate-900">Voir toutes les destinations →</Link>
+            <Link href="/shop" className="text-sm text-slate-600 underline hover:text-slate-900">Voir les 68 couvertures →</Link>
           </div>
         </div>
       </section>

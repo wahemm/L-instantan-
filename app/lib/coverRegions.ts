@@ -1,0 +1,67 @@
+// Rangement des couvertures illustrées : onglet « Populaires » + onglets par région.
+// Une couverture non listée ici n'apparaît que dans « Toutes » (et dans la recherche).
+
+export const REGION_TABS = [
+  "Populaires",
+  "Europe",
+  "Afrique & Moyen-Orient",
+  "Asie",
+  "Amériques",
+  "Îles & Océanie",
+  "Villes",
+  "Toutes",
+] as const;
+
+export type RegionTab = (typeof REGION_TABS)[number];
+
+// Couvertures mises en avant par défaut (ordre d'affichage).
+export const POPULAR_COVER_IDS = [
+  "france", "italie-vespa", "espagne", "grece", "portugal", "maroc-riad",
+  "japon-fuji", "thailande", "etats-unis", "bali-v2", "islande-v2", "croatie-v2",
+  "paris-v2", "new-york-v2", "tokyo", "londres",
+];
+
+const REGION_BY_ID: Record<string, RegionTab> = {
+  // Europe
+  "espagne": "Europe", "montenegro": "Europe", "angleterre": "Europe", "portugal": "Europe",
+  "italie-vespa": "Europe", "grece": "Europe", "pays-bas": "Europe", "islande-v2": "Europe",
+  "croatie-v2": "Europe", "ecosse-v2": "Europe", "turquie-v2": "Europe", "irlande-pub": "Europe",
+  "norvege": "Europe", "suisse": "Europe", "france": "Europe", "allemagne-v2": "Europe",
+  "belgique-v2": "Europe", "autriche": "Europe", "suede": "Europe", "finlande": "Europe",
+  "malte": "Europe",
+  // Afrique & Moyen-Orient
+  "namibie-sans-tente": "Afrique & Moyen-Orient", "egypte": "Afrique & Moyen-Orient",
+  "maroc-riad": "Afrique & Moyen-Orient", "kenya": "Afrique & Moyen-Orient",
+  "senegal": "Afrique & Moyen-Orient", "tunisie": "Afrique & Moyen-Orient",
+  "jordanie": "Afrique & Moyen-Orient", "afrique-du-sud": "Afrique & Moyen-Orient",
+  "tanzanie": "Afrique & Moyen-Orient",
+  // Asie
+  "japon-fuji": "Asie", "thailande": "Asie", "vietnam": "Asie", "inde-v2": "Asie",
+  "chine": "Asie", "coree": "Asie", "sri-lanka": "Asie", "cambodge": "Asie", "philippines": "Asie",
+  // Amériques
+  "brazil": "Amériques", "mexique-vert": "Amériques", "perou-v2": "Amériques",
+  "cuba-v2": "Amériques", "canada-orignal": "Amériques", "costa-rica": "Amériques",
+  "etats-unis": "Amériques", "colombie-v2": "Amériques", "argentine-1": "Amériques",
+  // Îles & Océanie
+  "bali-v2": "Îles & Océanie", "australie-kangourou": "Îles & Océanie", "tahiti": "Îles & Océanie",
+  "madagascar": "Îles & Océanie", "maurice": "Îles & Océanie", "reunion": "Îles & Océanie",
+  "martinique": "Îles & Océanie", "maldives": "Îles & Océanie", "nouvelle-zelande": "Îles & Océanie",
+  // Villes
+  "new-york-v2": "Villes", "paris-v2": "Villes", "londres": "Villes", "rome": "Villes",
+  "barcelone": "Villes", "amsterdam": "Villes", "bangkok": "Villes", "dubai": "Villes",
+  "singapour": "Villes", "istanbul-v2": "Villes", "tokyo": "Villes",
+};
+
+export function regionOf(id: string): RegionTab | undefined {
+  return REGION_BY_ID[id];
+}
+
+/** Filtre une liste de couvertures selon l'onglet choisi (Populaires gardé dans l'ordre défini). */
+export function filterByRegion<T extends { id: string }>(covers: T[], tab: string): T[] {
+  if (tab === "Toutes" || tab === "Tous") return covers;
+  if (tab === "Populaires") {
+    const byId = new Map(covers.map(c => [c.id, c]));
+    return POPULAR_COVER_IDS.map(id => byId.get(id)).filter((c): c is T => !!c);
+  }
+  return covers.filter(c => REGION_BY_ID[c.id] === tab);
+}

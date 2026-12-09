@@ -10,6 +10,7 @@ import Nav from "@/app/components/Nav";
 import { newAlbumId, type DraftSummary } from "@/app/lib/albumStore";
 import { calculatePrice, formatPrice } from "@/app/lib/pricing";
 import { COVER_TEMPLATES as COLOR_TEMPLATES } from "@/app/lib/templates";
+import { REGION_TABS, filterByRegion } from "@/app/lib/coverRegions";
 
 // ── Types ─────────────────────────────────────────────────────────────
 type Mode = null | "manual";
@@ -24,7 +25,6 @@ interface CoverTemplate {
   printPdfUrl?: string;       // Source vector PDF used for print (overrides generated PNG cover)
 }
 
-const COVER_CATEGORIES = ["Tous", "Collection", "Voyage", "Couple", "Amis", "Famille", "Mariage", "Bébé"];
 
 const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "espagne",   name: "Espagne",   category: "Voyage", src: "/covers/espagne-v2.png" },
@@ -795,7 +795,7 @@ export default function CreatePage() {
   const [mode, setMode] = useState<Mode>(null);
   const [selectedCover, setSelectedCover] = useState<string | null>(null);
   const [coverSearch, setCoverSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState("Tous");
+  const [activeCategory, setActiveCategory] = useState<string>("Populaires");
   const [coverTitleInput, setCoverTitleInput] = useState("");
 
   // ── Manual editor state ────────────────────────────────────────────
@@ -1324,10 +1324,10 @@ export default function CreatePage() {
 
   // ── COVER PICKER ──────────────────────────────────────────────────
   if (mode === null) {
-    const filtered = COVER_TEMPLATES.filter(t =>
-      (activeCategory === "Tous" || t.category === activeCategory) &&
-      (coverSearch === "" || t.name.toLowerCase().includes(coverSearch.toLowerCase()))
-    );
+    // Recherche : toutes les couvertures ; sinon onglet (Populaires / région / Toutes)
+    const filtered = coverSearch !== ""
+      ? COVER_TEMPLATES.filter(t => t.name.toLowerCase().includes(coverSearch.toLowerCase()))
+      : filterByRegion(COVER_TEMPLATES, activeCategory);
     return (
       <main className="min-h-screen bg-white text-slate-900">
         <Nav />
@@ -1409,12 +1409,12 @@ export default function CreatePage() {
 
           {/* Categories */}
           <div className="mb-6 flex gap-2 overflow-x-auto pb-1">
-            {COVER_CATEGORIES.filter(cat => cat === "Tous" || COVER_TEMPLATES.some(t => t.category === cat)).map(cat => (
+            {REGION_TABS.filter(cat => filterByRegion(COVER_TEMPLATES, cat).length > 0).map(cat => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
+                onClick={() => { setActiveCategory(cat); setCoverSearch(""); }}
                 className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition ${
-                  activeCategory === cat
+                  activeCategory === cat && coverSearch === ""
                     ? "border-slate-900 bg-slate-900 text-white"
                     : "border-gray-200 bg-white text-slate-600 hover:border-slate-400"
                 }`}

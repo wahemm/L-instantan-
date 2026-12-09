@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Nav from "@/app/components/Nav";
 import Footer from "@/app/components/Footer";
+import { REGION_TABS, filterByRegion } from "@/app/lib/coverRegions";
 
 // ── Illustrated cover templates ───────────────────────────────────────────
 interface IllustratedCover {
@@ -87,6 +88,8 @@ const ILLUSTRATED_COVERS: IllustratedCover[] = [
 export default function ShopPage() {
   const [selectedCoverId, setSelectedCoverId] = useState("espagne");
   const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  const [coverTab, setCoverTab] = useState<string>("Populaires");
+  const tabCovers = filterByRegion(ILLUSTRATED_COVERS, coverTab);
 
   const cover = ILLUSTRATED_COVERS.find(c => c.id === selectedCoverId)!;
 
@@ -127,8 +130,21 @@ export default function ShopPage() {
 
             <div>
               <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">Couvertures illustrées</p>
+              <div className="mb-3 flex gap-1.5 overflow-x-auto pb-1">
+                {REGION_TABS.filter(t => filterByRegion(ILLUSTRATED_COVERS, t).length > 0).map(t => (
+                  <button
+                    key={t}
+                    onClick={() => setCoverTab(t)}
+                    className={`shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition ${
+                      coverTab === t ? "border-slate-900 bg-slate-900 text-white" : "border-gray-200 bg-white text-slate-600 hover:border-slate-400"
+                    }`}
+                  >
+                    {t === "Toutes" ? `Toutes (${ILLUSTRATED_COVERS.length})` : t}
+                  </button>
+                ))}
+              </div>
               <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-                {ILLUSTRATED_COVERS.map(c => (
+                {tabCovers.map(c => (
                   <button
                     key={c.id}
                     onClick={() => setSelectedCoverId(c.id)}
