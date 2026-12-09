@@ -50,6 +50,27 @@ const REGION_BY_ID: Record<string, RegionTab> = {
   "new-york-v2": "Villes", "paris-v2": "Villes", "londres": "Villes", "rome": "Villes",
   "barcelone": "Villes", "amsterdam": "Villes", "bangkok": "Villes", "dubai": "Villes",
   "singapour": "Villes", "istanbul-v2": "Villes", "tokyo": "Villes",
+  // Lot 20 (déc. 2026)
+  "corse": "Europe",
+  "bretagne": "Europe",
+  "provence-v2": "Europe",
+  "alpes": "Europe",
+  "danemark": "Europe",
+  "pologne": "Europe",
+  "hongrie": "Europe",
+  "slovenie": "Europe",
+  "sicile": "Europe",
+  "laos": "Asie",
+  "nepal": "Asie",
+  "chili": "Amériques",
+  "guatemala": "Amériques",
+  "equateur": "Amériques",
+  "guadeloupe": "Îles & Océanie",
+  "nouvelle-caledonie": "Îles & Océanie",
+  "prague": "Villes",
+  "lisbonne": "Villes",
+  "venise": "Villes",
+  "seville": "Villes",
 };
 
 export function regionOf(id: string): RegionTab | undefined {
