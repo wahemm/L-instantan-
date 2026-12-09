@@ -33,7 +33,7 @@ const COVER_TEMPLATES: CoverTemplate[] = [
   { id: "angleterre",  name: "Angleterre",  category: "Voyage", src: "/covers/angleterre.png" },
   { id: "japon-fuji",  name: "Japon · Fuji", category: "Voyage", src: "/covers/japon-fuji.png" },
   { id: "portugal",    name: "Portugal",    category: "Voyage", src: "/covers/portugal.png" },
-  { id: "namibie-4x4", name: "Namibie",    category: "Voyage", src: "/covers/namibie-4x4.png" },
+  { id: "namibie-sans-tente", name: "Namibie",    category: "Voyage", src: "/covers/namibie-sans-tente.png" },
   { id: "italie-vespa", name: "Italie",     category: "Voyage", src: "/covers/italie-vespa.png" },
   { id: "thailande",   name: "Thaïlande",   category: "Voyage", src: "/covers/thailande.png" },
   { id: "vietnam",     name: "Vietnam",     category: "Voyage", src: "/covers/vietnam.png" },
