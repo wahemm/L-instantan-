@@ -96,6 +96,26 @@ const DESTINATIONS = [
   { name: "Lisbonne", src: "/covers/lisbonne.png" },
   { name: "Venise", src: "/covers/venise.png" },
   { name: "Séville", src: "/covers/seville.png" },
+  { name: "Ouzbékistan", src: "/covers/ouzbekistan.png" },
+  { name: "Mongolie", src: "/covers/mongolie.png" },
+  { name: "Arménie", src: "/covers/armenie.png" },
+  { name: "Bolivie", src: "/covers/bolivie.png" },
+  { name: "Panama", src: "/covers/panama.png" },
+  { name: "Cap-Vert", src: "/covers/cap-vert.png" },
+  { name: "Jamaïque", src: "/covers/jamaique.png" },
+  { name: "Seychelles", src: "/covers/seychelles.png" },
+  { name: "Hawaï", src: "/covers/hawai.png" },
+  { name: "Géorgie", src: "/covers/georgie.png" },
+  { name: "Roumanie", src: "/covers/roumanie.png" },
+  { name: "Albanie", src: "/covers/albanie.png" },
+  { name: "Kyoto", src: "/covers/kyoto.png" },
+  { name: "Berlin", src: "/covers/berlin2.png" },
+  { name: "Marrakech", src: "/covers/marrakech3.png" },
+  { name: "Rio", src: "/covers/rio.png" },
+  { name: "Los Angeles", src: "/covers/los-angeles.png" },
+  { name: "Florence", src: "/covers/florence.png" },
+  { name: "Naples", src: "/covers/naples.png" },
+  { name: "Budapest", src: "/covers/budapest.png" },
   { name: "Rome", src: "/covers/rome.png" },
   { name: "Barcelone", src: "/covers/barcelone.png" },
   { name: "Amsterdam", src: "/covers/amsterdam.png" },
@@ -153,7 +173,7 @@ export default function AlbumPhotoVoyagePage() {
       <section className="bg-[#faf8f4] py-16">
         <div className="mx-auto max-w-6xl px-6">
           <h2 className="font-[family-name:var(--font-playfair)] text-2xl sm:text-3xl text-center text-slate-900 mb-2">Une couverture pour chaque destination</h2>
-          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">88 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
+          <p className="text-center text-sm text-slate-500 mb-10 max-w-xl mx-auto">108 illustrations exclusives. Italie, Japon, Mexique, Grèce, Vietnam, Thaïlande… et de nouvelles chaque mois.</p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {DESTINATIONS.slice(0, 16).map(d => (
               <div key={d.src} className="overflow-hidden rounded-2xl shadow-md bg-white">
@@ -163,7 +183,7 @@ export default function AlbumPhotoVoyagePage() {
             ))}
           </div>
           <div className="text-center mt-8">
-            <Link href="/shop" className="text-sm text-slate-600 underline hover:text-slate-900">Voir les 88 couvertures →</Link>
+            <Link href="/shop" className="text-sm text-slate-600 underline hover:text-slate-900">Voir les 108 couvertures →</Link>
           </div>
         </div>
       </section>
