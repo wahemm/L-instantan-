@@ -202,8 +202,14 @@ async function renderPage(
   // ── Cover ──
   if (layoutId === "cover") {
     if (imgs[0]) {
-      // Template Canva : image pleine page
-      drawImageCover(ctx, imgs[0], 0, 0, W, H, 50, 50);
+      // Template Canva = planche complète (dos + tranche + face). Sur une page
+      // portrait on ne montre que la face avant (moitié droite), recadrée.
+      const img = imgs[0];
+      const halfW = img.width / 2;
+      const ratio = W / H;
+      let sw = halfW, sh = halfW / ratio;
+      if (sh > img.height) { sh = img.height; sw = sh * ratio; }
+      ctx.drawImage(img, halfW + (halfW - sw) / 2, (img.height - sh) / 2, sw, sh, 0, 0, W, H);
     } else {
       // Titre textuel
       const dark = ["#1e1e1e","#0f172a","#1a1a2e","#4a1942","#0c2340","#7c3aed","#be185d","#0369a1","#15803d","#b45309"].includes(page.bgColor || "");
@@ -236,16 +242,13 @@ async function renderPage(
     const h = (H - GAP) / 2;
     if (imgs[0]) drawImageCover(ctx, imgs[0], 0, 0, W, h, positions[0]?.x, positions[0]?.y);
     if (imgs[1]) drawImageCover(ctx, imgs[1], 0, h + GAP, W, h, positions[1]?.x, positions[1]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(0, h + GAP, W, h); }
   }
 
   // ── Two vertical ──
   else if (layoutId === "two-v") {
     const w = (W - GAP) / 2;
     if (imgs[0]) drawImageCover(ctx, imgs[0], 0, 0, w, H, positions[0]?.x, positions[0]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(0, 0, w, H); }
     if (imgs[1]) drawImageCover(ctx, imgs[1], w + GAP, 0, w, H, positions[1]?.x, positions[1]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(w + GAP, 0, w, H); }
   }
 
   // ── Three top (grande + 2 bas) ──
@@ -254,11 +257,8 @@ async function renderPage(
     const botH = H - topH - GAP;
     const botW = (W - GAP) / 2;
     if (imgs[0]) drawImageCover(ctx, imgs[0], 0, 0, W, topH, positions[0]?.x, positions[0]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(0, 0, W, topH); }
     if (imgs[1]) drawImageCover(ctx, imgs[1], 0, topH + GAP, botW, botH, positions[1]?.x, positions[1]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(0, topH + GAP, botW, botH); }
     if (imgs[2]) drawImageCover(ctx, imgs[2], botW + GAP, topH + GAP, botW, botH, positions[2]?.x, positions[2]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(botW + GAP, topH + GAP, botW, botH); }
   }
 
   // ── Three left (grande gauche + 2 droite) ──
@@ -267,11 +267,8 @@ async function renderPage(
     const rightW = W - leftW - GAP;
     const rightH = (H - GAP) / 2;
     if (imgs[0]) drawImageCover(ctx, imgs[0], 0, 0, leftW, H, positions[0]?.x, positions[0]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(0, 0, leftW, H); }
     if (imgs[1]) drawImageCover(ctx, imgs[1], leftW + GAP, 0, rightW, rightH, positions[1]?.x, positions[1]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(leftW + GAP, 0, rightW, rightH); }
     if (imgs[2]) drawImageCover(ctx, imgs[2], leftW + GAP, rightH + GAP, rightW, rightH, positions[2]?.x, positions[2]?.y);
-    else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(leftW + GAP, rightH + GAP, rightW, rightH); }
   }
 
   // ── Grid 4 ──
@@ -280,7 +277,6 @@ async function renderPage(
     const hh = (H - GAP) / 2;
     [[0,0],[hw+GAP,0],[0,hh+GAP],[hw+GAP,hh+GAP]].forEach(([x,y], i) => {
       if (imgs[i]) drawImageCover(ctx, imgs[i]!, x, y, hw, hh, positions[i]?.x, positions[i]?.y);
-      else { ctx.fillStyle = "#f0ede8"; ctx.fillRect(x, y, hw, hh); }
     });
   }
 
