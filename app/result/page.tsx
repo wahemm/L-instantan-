@@ -98,7 +98,7 @@ function renderPage(p: EditorPage, albumTitle: string) {
     return (p.texts||[]).map(el => (
       <div key={el.id} className="absolute pointer-events-none z-10" style={{
         left:`${el.x}%`,top:`${el.y}%`,width:`${el.w}%`,
-        fontSize:el.size,color:el.color,
+        fontSize:`calc(${el.size} * 100cqw / 520)`,color:el.color,
         fontWeight:el.bold?"bold":"normal",fontStyle:el.italic?"italic":"normal",
         textAlign:el.align,fontFamily:el.font==="playfair"?"var(--font-playfair)":"var(--font-inter)",
         lineHeight:1.3,whiteSpace:"pre-wrap",wordBreak:"break-word",
@@ -108,7 +108,7 @@ function renderPage(p: EditorPage, albumTitle: string) {
   function stickerOverlays() {
     return (p.stickers||[]).map(el => (
       <div key={el.id} className="absolute pointer-events-none z-10 leading-none select-none"
-        style={{left:`${el.x}%`,top:`${el.y}%`,fontSize:el.size}}>{el.emoji}</div>
+        style={{left:`${el.x}%`,top:`${el.y}%`,fontSize:`calc(${el.size} * 100cqw / 520)`}}>{el.emoji}</div>
     ));
   }
 
@@ -202,13 +202,13 @@ function ManualBookViewer({ album }: { album: Extract<Album, { type: "manual" }>
               <div className="flex-1 overflow-hidden relative" style={{background:cur.isCover?"#1e293b":idx===1?"#2a2a2a":cur.left?.bgColor||"#fff"}}>
                 {cur.isCover ? <div className="flex h-full items-center justify-center"><p className="text-[10px] text-white/30">Couverture arrière</p></div>
                 : idx===1 ? <div className="flex h-full items-center justify-center"><p className="text-[9px] font-semibold uppercase tracking-widest text-white/25 text-center px-4">Papier de garde</p></div>
-                : cur.left ? <div className="relative h-full w-full">{renderPage(cur.left, album.title)}</div>
+                : cur.left ? <div className="relative h-full w-full" style={{containerType:"inline-size"}}>{renderPage(cur.left, album.title)}</div>
                 : <div className="flex h-full items-center justify-center bg-gray-50"/>}
                 <div className="pointer-events-none absolute inset-y-0 right-0 w-4 bg-gradient-to-l from-black/15 to-transparent"/>
               </div>
               <div className="w-px shrink-0 bg-black/15"/>
               <div className="flex-1 overflow-hidden relative" style={{background:cur.right?.bgColor||"#fff"}}>
-                {cur.right ? <div className="relative h-full w-full">{renderPage(cur.right, album.title)}</div>
+                {cur.right ? <div className="relative h-full w-full" style={{containerType:"inline-size"}}>{renderPage(cur.right, album.title)}</div>
                 : <div className="flex h-full items-center justify-center bg-gray-50"/>}
                 <div className="pointer-events-none absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/15 to-transparent"/>
               </div>

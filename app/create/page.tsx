@@ -318,6 +318,11 @@ interface TextElProps {
   onDelete: () => void;
 }
 
+/** Text & sticker sizes are stored relative to a 520px-wide page (the desktop
+ *  editor page). They scale with the page (container query units) so the
+ *  editor, the thumbnails and the printed PDF all show the same proportions. */
+function relSize(px: number) { return `calc(${px} * 100cqw / var(--tref, 520))`; }
+
 function TextElComponent({ el, isSelected, containerRef, onSelect, onUpdate, onDelete }: TextElProps) {
   const [editing, setEditing] = useState(false);
   const [localText, setLocalText] = useState(el.text);
@@ -396,7 +401,7 @@ function TextElComponent({ el, isSelected, containerRef, onSelect, onUpdate, onD
   }
 
   const textStyle: React.CSSProperties = {
-    fontSize: el.size,
+    fontSize: relSize(el.size),
     color: el.color,
     fontWeight: el.bold ? "bold" : "normal",
     fontStyle: el.italic ? "italic" : "normal",
@@ -424,7 +429,7 @@ function TextElComponent({ el, isSelected, containerRef, onSelect, onUpdate, onD
           style={{ ...textStyle, opacity: editing ? 0 : 1 }}
           className="whitespace-pre-wrap break-words select-none"
         >
-          {el.text || <span style={{ opacity: 0.35, fontStyle: "italic", fontSize: Math.max(10, el.size * 0.7) }}>Toucher pour écrire</span>}
+          {el.text || <span style={{ opacity: 0.35, fontStyle: "italic", fontSize: relSize(Math.max(10, el.size * 0.7)) }}>Toucher pour écrire</span>}
         </div>
         <textarea
           ref={textareaRef}
@@ -516,7 +521,7 @@ function StickerElComponent({ el, isSelected, containerRef, onSelect, onUpdate, 
     function onMove(me: PointerEvent) {
       if (!elRef.current) return;
       const ns = Math.max(16, Math.min(180, os + (me.clientX - startX)));
-      elRef.current.style.fontSize = `${ns}px`;
+      elRef.current.style.fontSize = relSize(ns);
     }
     function onUp(me: PointerEvent) {
       document.removeEventListener("pointermove", onMove);
@@ -534,7 +539,7 @@ function StickerElComponent({ el, isSelected, containerRef, onSelect, onUpdate, 
     <div
       ref={elRef}
       className={`absolute z-20 cursor-move select-none leading-none ${isSelected ? "outline outline-2 outline-offset-2 outline-blue-400 rounded-lg" : ""}`}
-      style={{ left: `${el.x}%`, top: `${el.y}%`, fontSize: el.size, touchAction: "none" }}
+      style={{ left: `${el.x}%`, top: `${el.y}%`, fontSize: relSize(el.size), touchAction: "none" }}
       onPointerDown={startDrag}
       onClick={(e) => { e.stopPropagation(); onSelect(); }}
     >
@@ -664,7 +669,7 @@ function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDro
     return (page.texts ?? []).map(el => (
       <div key={el.id} className="pointer-events-none absolute" style={{
         left:`${el.x}%`, top:`${el.y}%`, width:`${el.w}%`,
-        fontSize: el.size, color: el.color,
+        fontSize: relSize(el.size), color: el.color,
         fontWeight: el.bold ? "bold" : "normal",
         fontStyle: el.italic ? "italic" : "normal",
         textAlign: el.align,
@@ -676,13 +681,13 @@ function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDro
   }
   function stickerOverlays() {
     return (page.stickers ?? []).map(el => (
-      <div key={el.id} className="pointer-events-none absolute" style={{left:`${el.x}%`, top:`${el.y}%`, fontSize: el.size, zIndex: 10}}>{el.emoji}</div>
+      <div key={el.id} className="pointer-events-none absolute" style={{left:`${el.x}%`, top:`${el.y}%`, fontSize: relSize(el.size), zIndex: 10}}>{el.emoji}</div>
     ));
   }
   function wrap(content: React.ReactNode) {
     const hasOverlays = (page.texts ?? []).length > 0 || (page.stickers ?? []).length > 0;
     if (hideOverlays || !hasOverlays) return content;
-    return <div className="relative h-full w-full">{content}{textOverlays()}{stickerOverlays()}</div>;
+    return <div className="relative h-full w-full" style={{containerType:"inline-size"}}>{content}{textOverlays()}{stickerOverlays()}</div>;
   }
 
   function sp(idx: number, cls = ""): SlotProps {
@@ -1574,7 +1579,9 @@ export default function CreatePage() {
               width: "100%",
               maxWidth: isCoverPage && currentPage.photos[0] ? "100%" : "calc(100vw - 88px)",
               aspectRatio: isCoverPage && currentPage.photos[0] ? "478/326" : "210/280",
-            }}
+              containerType: "inline-size",
+              ["--tref" as string]: isCoverPage && currentPage.photos[0] ? 1040 : 520,
+            } as React.CSSProperties}
             onClick={e=>{if(e.target===pageRef.current||(e.target as HTMLElement).dataset.pagebackdrop){setSelectedTextId(null);setActiveSlot(null);}}}
           >
             <div className="absolute inset-0" data-pagebackdrop="1">
@@ -2196,7 +2203,7 @@ export default function CreatePage() {
               <div
                 ref={pageRef}
                 className="relative overflow-hidden rounded-sm shadow-2xl"
-                style={{width:"min(1040px, calc(100vw - 160px))", aspectRatio:"478/326"}}
+                style={{width:"min(1040px, calc(100vw - 160px))", aspectRatio:"478/326", containerType:"inline-size", ["--tref" as string]: 1040} as React.CSSProperties}
                 onClick={e=>{if(e.target===pageRef.current||(e.target as HTMLElement).dataset.pagebackdrop){setSelectedTextId(null);setActiveSlot(null);}}}
               >
                 <img src={currentPage.photos[0]!} alt="" className="absolute inset-0 h-full w-full object-cover" data-pagebackdrop="1" style={{filter: currentPage.coverHue ? `hue-rotate(${currentPage.coverHue}deg)` : undefined}}/>
@@ -2233,7 +2240,7 @@ export default function CreatePage() {
                 <div
                   ref={!isActiveRight ? pageRef : undefined}
                   className="relative overflow-hidden"
-                  style={{width: pageW, aspectRatio:"210/280", cursor: isActiveRight && spreadLeftPage ? "pointer" : "default"}}
+                  style={{width: pageW, aspectRatio:"210/280", containerType:"inline-size", cursor: isActiveRight && spreadLeftPage ? "pointer" : "default"}}
                   onClick={e=>{
                     if (isActiveRight && spreadLeftIdx !== null) {
                       setCurrentPageIdx(spreadLeftIdx); setActiveSlot(null); setSelectedTextId(null);
@@ -2299,7 +2306,7 @@ export default function CreatePage() {
                 <div
                   ref={isActiveRight ? pageRef : undefined}
                   className="relative overflow-hidden"
-                  style={{width: pageW, aspectRatio:"210/280", cursor: !isActiveRight && spreadRightPage ? "pointer" : "default"}}
+                  style={{width: pageW, aspectRatio:"210/280", containerType:"inline-size", cursor: !isActiveRight && spreadRightPage ? "pointer" : "default"}}
                   onClick={e=>{
                     if (!isActiveRight && spreadRightIdx !== null) {
                       setCurrentPageIdx(spreadRightIdx); setActiveSlot(null); setSelectedTextId(null);

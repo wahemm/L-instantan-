@@ -115,11 +115,17 @@ function drawImageCover(
   ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
 }
 
-function drawTexts(ctx: CanvasRenderingContext2D, texts: TextEl[], W: number, H: number) {
+// Sizes are stored relative to a 520px-wide editor page (1040px for the cover
+// spread): scale them to the canvas so the print matches the editor.
+const TEXT_REF_PAGE_W = 520;
+const TEXT_REF_COVER_W = 1040;
+
+function drawTexts(ctx: CanvasRenderingContext2D, texts: TextEl[], W: number, H: number, refW = TEXT_REF_PAGE_W) {
+  const k = W / refW;
   for (const el of texts) {
     if (!el.text) continue;
     ctx.save();
-    const fStyle = `${el.italic ? "italic " : ""}${el.bold ? "bold " : ""}${el.size}px ${el.font === "playfair" ? "Georgia, serif" : "Arial, sans-serif"}`;
+    const fStyle = `${el.italic ? "italic " : ""}${el.bold ? "bold " : ""}${el.size * k}px ${el.font === "playfair" ? "Georgia, serif" : "Arial, sans-serif"}`;
     ctx.font = fStyle;
     ctx.fillStyle = el.color;
     ctx.textBaseline = "top";
@@ -143,17 +149,18 @@ function drawTexts(ctx: CanvasRenderingContext2D, texts: TextEl[], W: number, H:
     }
     if (current) lines.push(current);
 
-    const lineH = el.size * 1.3;
+    const lineH = el.size * k * 1.3;
     const textX = el.align === "center" ? x + maxW / 2 : el.align === "right" ? x + maxW : x;
     lines.forEach((line, i) => ctx.fillText(line, textX, y + i * lineH, maxW));
     ctx.restore();
   }
 }
 
-function drawStickers(ctx: CanvasRenderingContext2D, stickers: StickerEl[], W: number, H: number) {
+function drawStickers(ctx: CanvasRenderingContext2D, stickers: StickerEl[], W: number, H: number, refW = TEXT_REF_PAGE_W) {
+  const k = W / refW;
   for (const el of stickers) {
     ctx.save();
-    ctx.font = `${el.size}px serif`;
+    ctx.font = `${el.size * k}px serif`;
     ctx.textBaseline = "top";
     ctx.fillText(el.emoji, (el.x / 100) * W, (el.y / 100) * H);
     ctx.restore();
@@ -613,8 +620,8 @@ async function _generateCoverPDF(
   }
 
   // Draw texts and stickers
-  drawTexts(ctx, coverPage.texts ?? [], W, H);
-  drawStickers(ctx, coverPage.stickers ?? [], W, H);
+  drawTexts(ctx, coverPage.texts ?? [], W, H, TEXT_REF_COVER_W);
+  drawStickers(ctx, coverPage.stickers ?? [], W, H, TEXT_REF_COVER_W);
 
   // Use canvas.toBlob for reliable JPEG extraction (toDataURL fails on large canvases)
   const jpegBytes = await new Promise<Uint8Array>((resolve, reject) => {
