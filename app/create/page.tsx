@@ -651,8 +651,10 @@ function Slot({ photo, isActive, isDragOver, className = "", bgColor, objectPosi
 }
 
 // ── Page Renderer ──────────────────────────────────────────────────────
-function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDrop, onSlotReposition }: {
+function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDrop, onSlotReposition, hideOverlays }: {
   page: EditorPage; activeSlot: number | null;
+  /** In the editor, texts/stickers are drawn by their interactive components — don't draw them twice. */
+  hideOverlays?: boolean;
   onSlotClick:(i:number)=>void; onSlotDblClick:(i:number)=>void; onSlotDrop:(i:number,s:string)=>void;
   onSlotReposition?: (i:number, pos:{x:number,y:number})=>void;
 }) {
@@ -666,7 +668,8 @@ function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDro
         fontWeight: el.bold ? "bold" : "normal",
         fontStyle: el.italic ? "italic" : "normal",
         textAlign: el.align,
-        fontFamily: el.font === "playfair" ? "var(--font-playfair)" : "inherit",
+        fontFamily: el.font === "playfair" ? "var(--font-playfair)" : "var(--font-inter)",
+        lineHeight: 1.3, overflowWrap: "break-word",
         zIndex: 10, whiteSpace: "pre-wrap",
       }}>{el.text}</div>
     ));
@@ -678,7 +681,7 @@ function PageRenderer({ page, activeSlot, onSlotClick, onSlotDblClick, onSlotDro
   }
   function wrap(content: React.ReactNode) {
     const hasOverlays = (page.texts ?? []).length > 0 || (page.stickers ?? []).length > 0;
-    if (!hasOverlays) return content;
+    if (hideOverlays || !hasOverlays) return content;
     return <div className="relative h-full w-full">{content}{textOverlays()}{stickerOverlays()}</div>;
   }
 
@@ -1575,7 +1578,7 @@ export default function CreatePage() {
             onClick={e=>{if(e.target===pageRef.current||(e.target as HTMLElement).dataset.pagebackdrop){setSelectedTextId(null);setActiveSlot(null);}}}
           >
             <div className="absolute inset-0" data-pagebackdrop="1">
-              <PageRenderer page={currentPage} activeSlot={activeSlot}
+              <PageRenderer hideOverlays page={currentPage} activeSlot={activeSlot}
                 onSlotClick={handleSlotClick} onSlotDblClick={removeFromSlot}
                 onSlotDrop={assignToSlot} onSlotReposition={handleSlotReposition}/>
             </div>
@@ -2242,7 +2245,7 @@ export default function CreatePage() {
                   {spreadLeftPage ? (
                     <>
                       <div className="absolute inset-0" data-pagebackdrop="1">
-                        <PageRenderer page={spreadLeftPage} activeSlot={!isActiveRight ? activeSlot : null}
+                        <PageRenderer hideOverlays={!isActiveRight} page={spreadLeftPage} activeSlot={!isActiveRight ? activeSlot : null}
                           onSlotClick={!isActiveRight ? handleSlotClick : ()=>{}}
                           onSlotDblClick={!isActiveRight ? removeFromSlot : ()=>{}}
                           onSlotDrop={!isActiveRight ? assignToSlot : ()=>{}}
@@ -2308,7 +2311,7 @@ export default function CreatePage() {
                   {spreadRightPage ? (
                     <>
                       <div className="absolute inset-0" data-pagebackdrop="1">
-                        <PageRenderer page={spreadRightPage} activeSlot={isActiveRight ? activeSlot : null}
+                        <PageRenderer hideOverlays={isActiveRight} page={spreadRightPage} activeSlot={isActiveRight ? activeSlot : null}
                           onSlotClick={isActiveRight ? handleSlotClick : ()=>{}}
                           onSlotDblClick={isActiveRight ? removeFromSlot : ()=>{}}
                           onSlotDrop={isActiveRight ? assignToSlot : ()=>{}}
