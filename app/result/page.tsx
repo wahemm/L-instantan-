@@ -151,7 +151,7 @@ function renderPage(p: EditorPage, albumTitle: string) {
     <div className="relative flex h-full flex-col" style={{backgroundColor:p.bgColor||"#fff"}}>
       <div className={`grid flex-1 min-h-0 gap-0.5 ${getGridClass(p.layoutId)}`}>
         {p.photos.map((photo,idx)=>(
-          <div key={idx} className={`overflow-hidden min-h-0 bg-[#f0ede8] ${getSpanClass(p.layoutId,idx)}`}>
+          <div key={idx} className={`overflow-hidden min-h-0 ${getSpanClass(p.layoutId,idx)}`}>
             {photo&&<img src={photo} alt="" className="h-full w-full object-cover" style={{objectPosition:`${p.photoPositions?.[idx]?.x??50}% ${p.photoPositions?.[idx]?.y??50}%`}}/>}
           </div>
         ))}

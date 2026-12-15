@@ -120,13 +120,29 @@ function drawImageCover(
 const TEXT_REF_PAGE_W = 520;
 const TEXT_REF_COVER_W = 1040;
 
+/** Same fonts as the editor (next/font Playfair / Inter), with system fallbacks. */
+function textFont(el: TextEl, px: number): string {
+  const v = el.font === "playfair" ? "--font-playfair" : "--font-inter";
+  const fb = el.font === "playfair" ? "Georgia, serif" : "Arial, sans-serif";
+  let fam = "";
+  if (typeof document !== "undefined") fam = getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  return `${el.italic ? "italic " : ""}${el.bold ? "bold " : ""}${px}px ${fam ? `${fam}, ` : ""}${fb}`;
+}
+
+/** Make sure the web fonts used by the texts are loaded before drawing on canvas. */
+async function loadTextFonts(texts: TextEl[]): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts) return;
+  try {
+    await Promise.all(texts.filter(t => t.text).map(t => document.fonts.load(textFont(t, 40), t.text)));
+  } catch { /* fall back to system fonts */ }
+}
+
 function drawTexts(ctx: CanvasRenderingContext2D, texts: TextEl[], W: number, H: number, refW = TEXT_REF_PAGE_W) {
   const k = W / refW;
   for (const el of texts) {
     if (!el.text) continue;
     ctx.save();
-    const fStyle = `${el.italic ? "italic " : ""}${el.bold ? "bold " : ""}${el.size * k}px ${el.font === "playfair" ? "Georgia, serif" : "Arial, sans-serif"}`;
-    ctx.font = fStyle;
+    ctx.font = textFont(el, el.size * k);
     ctx.fillStyle = el.color;
     ctx.textBaseline = "top";
     ctx.textAlign = el.align;
@@ -321,6 +337,7 @@ async function renderPage(
   }
 
   // ── Textes & stickers libres ──
+  await loadTextFonts(page.texts ?? []);
   drawTexts(ctx, page.texts ?? [], W, H);
   drawStickers(ctx, page.stickers ?? [], W, H);
 }
@@ -616,6 +633,7 @@ async function _generateCoverPDF(
   }
 
   // Draw texts and stickers
+  await loadTextFonts(coverPage.texts ?? []);
   drawTexts(ctx, coverPage.texts ?? [], W, H, TEXT_REF_COVER_W);
   drawStickers(ctx, coverPage.stickers ?? [], W, H, TEXT_REF_COVER_W);
 
